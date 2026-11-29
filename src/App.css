@@ -379,6 +379,12 @@ td {
     flex-direction: column;
   }
 
+  .search-box,
+  .filter-box {
+    flex: none;
+    width: 100%;
+  }
+
   .form-card {
     width: 100%;
     min-width: 0;
