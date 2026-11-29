@@ -206,14 +206,18 @@ h1 {
 
 .section-heading {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
   margin-bottom: 25px;
 }
 
 .section-heading h2 {
-  font-size: 18px;
-  margin: 0 0 7px;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #1e2e45;
 }
 
 .section-heading p {
@@ -222,18 +226,69 @@ h1 {
   margin: 0;
 }
 
+/* 見積案件一覧の見出し部分 */
+.section-heading > div:first-child {
+  flex: 0 0 auto;
+  margin-right: 12px;
+}
+
+/* 検索欄・ステータス欄 */
+.search-box,
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.search-box {
+  flex: 0 1 240px;
+}
+
+.filter-box {
+  flex: 0 0 160px;
+}
+
+/* ラベル */
+.search-box label,
+.filter-box label {
+  font-size: 12px;
+  color: #647287;
+  font-weight: 600;
+}
+
+/* 入力欄・プルダウン */
+.search-box input,
+.filter-box select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  background: white;
+  color: #34445b;
+  font-size: 12px;
+}
+
 .add-button {
-  background: #416fb5;
+  background: #6b88b5;
   color: white;
   border: none;
   border-radius: 7px;
-  padding: 12px 18px;
-  font-size: 13px;
+  padding: 10px 14px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .add-button:hover {
-  background: #315b99;
+  background: #54739f;
+}
+
+.section-heading .add-button {
+  align-self: flex-end;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .table-wrapper {
@@ -250,7 +305,7 @@ table {
 th {
   background: #f7f9fc;
   color: #8995a6;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   padding: 15px 12px;
 }
@@ -258,7 +313,7 @@ th {
 td {
   padding: 18px 12px;
   border-bottom: 1px solid #edf0f5;
-  font-size: 12px;
+  font-size: 13px;
   color: #647287;
 }
 
@@ -323,4 +378,133 @@ td {
     gap: 15px;
     flex-direction: column;
   }
+
+  .form-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* 新規案件登録フォーム */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 35%;
+  min-width: 300px;
+  max-width: 440px;
+  margin-bottom: 24px;
+}
+
+/* フォームの見出し */
+.form-heading h3 {
+  margin: 0 0 6px;
+}
+
+.form-heading p {
+  margin: 0;
+}
+
+/* 各入力項目 */
+.form-card > div:not(.form-heading):not(.form-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 入力項目のラベル */
+.form-card label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #647287;
+}
+
+/* 入力欄・プルダウン */
+.form-card input,
+.form-card select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  background: white;
+  color: #34445b;
+  font-size: 13px;
+}
+
+/* 入力欄を選択したとき */
+.form-card input:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #416fb5;
+}
+
+/* 登録・キャンセルボタンの配置 */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* 登録・キャンセルボタン共通 */
+.form-actions button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* 登録・更新ボタン */
+.form-actions button:first-child {
+  background: #416fb5;
+  color: white;
+}
+
+.form-actions button:first-child:hover {
+  background: #315b99;
+}
+
+/* キャンセルボタン */
+.form-actions button:last-child {
+  background: #edf0f5;
+  color: #647287;
+}
+
+.form-actions button:last-child:hover {
+  background: #dfe4ec;
+}
+
+/* 一覧表の操作ボタン */
+td:last-child button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 編集ボタン */
+td:last-child button:first-child {
+  background: #eaf1fc;
+  color: #416fb5;
+  margin-right: 10px;
+}
+
+td:last-child button:first-child:hover {
+  background: "d9e6f8";
+}
+
+/* 削除ボタン */
+td:last-child button:last-child {
+  background: #fbecec;
+  color: #c45d5d;
+}
+
+td:last-child button:last-child:hover {
+  background: #f5dada;
 }

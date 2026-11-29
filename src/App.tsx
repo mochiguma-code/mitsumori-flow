@@ -1,157 +1,194 @@
-import { useEffect, useState } from 'react'
-import './App.css'
+import { useEffect, useState } from "react";
+import "./App.css";
 
 type Estimate = {
-  id: number
-  name: string
-  customer: string
-  person: string
-  deadline: string
-  status: '未着手' | '対応中' | '確認待ち' | '提出済み'
-}
+  id: number;
+  name: string;
+  customer: string;
+  person: string;
+  deadline: string;
+  status: "未着手" | "対応中" | "確認待ち" | "提出済み";
+};
 
 const initialEstimates: Estimate[] = [
   {
     id: 1,
-    name: '本社ビル空調設備更新工事',
-    customer: '株式会社サンプル',
-    person: '田中',
-    deadline: '2026/11/28',
-    status: '対応中',
+    name: "本社ビル空調設備更新工事",
+    customer: "株式会社サンプル",
+    person: "田中",
+    deadline: "2026/11/28",
+    status: "対応中",
   },
   {
     id: 2,
-    name: '物流倉庫電気設備工事',
-    customer: '山田建設株式会社',
-    person: '佐藤',
-    deadline: '2026/11/29',
-    status: '未着手',
+    name: "物流倉庫電気設備工事",
+    customer: "山田建設株式会社",
+    person: "佐藤",
+    deadline: "2026/11/29",
+    status: "未着手",
   },
   {
     id: 3,
-    name: 'オフィス照明LED化工事',
-    customer: '鈴木工業株式会社',
-    person: '高橋',
-    deadline: '2026/11/26',
-    status: '確認待ち',
+    name: "オフィス照明LED化工事",
+    customer: "鈴木工業株式会社",
+    person: "高橋",
+    deadline: "2026/11/26",
+    status: "確認待ち",
   },
   {
     id: 4,
-    name: '商業施設給排水設備工事',
-    customer: '株式会社ABC',
-    person: '田中',
-    deadline: '2026/11/25',
-    status: '提出済み',
+    name: "商業施設給排水設備工事",
+    customer: "株式会社ABC",
+    person: "田中",
+    deadline: "2026/11/25",
+    status: "提出済み",
   },
-]
+];
 
 const getInitialEstimates = (): Estimate[] => {
-  const savedEstimates = localStorage.getItem('estimates')
+  const savedEstimates = localStorage.getItem("estimates");
 
   if (savedEstimates) {
-    return JSON.parse(savedEstimates) as Estimate[]
+    return JSON.parse(savedEstimates) as Estimate[];
   }
 
-  return initialEstimates
-}
+  return initialEstimates;
+};
 
 function App() {
-  const [isFormOpen, setIsFormOpen] = useState(false)
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
-  const [estimates, setEstimates] = useState<Estimate[]>(getInitialEstimates)
+  const [estimates, setEstimates] = useState<Estimate[]>(getInitialEstimates);
 
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<number | null>(null);
 
-  const [projectName, setProjectName] = useState('')
-  const [customerName, setCustomerName] = useState('')
-  const [salesPerson, setSalesPerson] = useState('')
-  const [deadline, setDeadline] = useState('')
-  const [status, setStatus] = useState<Estimate['status']>('未着手')
+  const [projectName, setProjectName] = useState("");
+  const [customerName, setCustomerName] = useState("");
+  const [salesPerson, setSalesPerson] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [status, setStatus] = useState<Estimate["status"]>("未着手");
+
+  const [searchText, setSearchText] = useState("");
+
+  const [statusFilter, setStatusFilter] = useState("すべて");
 
   useEffect(() => {
-    localStorage.setItem('estimates',JSON.stringify(estimates))
-  },[estimates])
+    localStorage.setItem("estimates", JSON.stringify(estimates));
+  }, [estimates]);
 
   const handleSaveProject = () => {
-    if (!projectName || !customerName) {
-      alert('案件名と顧客名を入力してください。')
-      return
+    const missingFields: string[] = [];
+
+    if (!projectName.trim()) {
+      missingFields.push("案件名");
+    }
+
+    if (!customerName.trim()) {
+      missingFields.push("取引先");
+    }
+
+    if (!salesPerson.trim()) {
+      missingFields.push("営業担当者");
+    }
+
+    if (!deadline.trim()) {
+      missingFields.push("提出期限");
+    }
+
+    if (missingFields.length > 0) {
+      const missingMessage =
+        missingFields.length === 1
+          ? missingFields[0]
+          : missingFields.length === 2
+            ? `${missingFields[0]}と${missingFields[1]}`
+            : `${missingFields.slice(0, -1).join("、")}と${missingFields[missingFields.length - 1]}`;
+
+      alert(`${missingMessage}が入力されていません。`);
+      return;
     }
 
     const newEstimate: Estimate = {
       id: editingId ?? Date.now(),
       name: projectName,
       customer: customerName,
-      person: salesPerson || '未設定',
-      deadline: deadline ? deadline.replace(/-/g, '/') : '未設定',
+      person: salesPerson,
+      deadline: deadline.replace(/-/g, "/"),
       status: status,
-    }
+    };
 
     if (editingId !== null) {
       setEstimates((currentEstimates) =>
         currentEstimates.map((item) =>
           item.id === editingId ? newEstimate : item,
         ),
-      )
+      );
     } else {
-      setEstimates((currentEstimates) => [
-        ...currentEstimates,
-        newEstimate,
-      ])
+      setEstimates((currentEstimates) => [...currentEstimates, newEstimate]);
     }
 
-    setProjectName('')
-    setCustomerName('')
-    setSalesPerson('')
-    setDeadline('')
-    setStatus('未着手')
-    setEditingId(null)
-    setIsFormOpen(false)
+    setProjectName("");
+    setCustomerName("");
+    setSalesPerson("");
+    setDeadline("");
+    setStatus("未着手");
+    setEditingId(null);
+    setIsFormOpen(false);
 
-    alert(editingId !== null ? '案件を更新しました！' : '案件を登録しました！')
-  }
+    alert(editingId !== null? "案件を更新しました！" : "案件を登録しました！");
+  };
 
   const handleEditProject = (estimate: Estimate) => {
-    setEditingId(estimate.id)
+    setEditingId(estimate.id);
 
-    setProjectName(estimate.name)
-    setCustomerName(estimate.customer)
-    setSalesPerson(estimate.person)
+    setProjectName(estimate.name);
+    setCustomerName(estimate.customer);
+    setSalesPerson(estimate.person);
 
     setDeadline(
-      estimate.deadline === '未設定'
-      ? ''
-      : estimate.deadline.replace(/\//g, '-'),
-    )
+      estimate.deadline === "未設定"
+        ? ""
+        : estimate.deadline.replace(/\//g, "-"),
+    );
 
-    setStatus(estimate.status)
+    setStatus(estimate.status);
 
-    setIsFormOpen(true)
-  }
+    setIsFormOpen(true);
+  };
 
   const handleDeleteProject = (id: number) => {
-    const isConfirmed = window.confirm('この案件を削除しますか？')
+    const isConfirmed = window.confirm("この案件を削除しますか？");
 
     if (!isConfirmed) {
-      return
+      return;
     }
 
     setEstimates((currentEstimates) =>
       currentEstimates.filter((item) => item.id !== id),
-    )
-  }
+    );
+  };
 
   const notStarted = estimates.filter(
-    (item) => item.status === '未着手',
-  ).length
+    (item) => item.status === "未着手",
+  ).length;
 
   const inProgress = estimates.filter(
-    (item) => item.status === '対応中',
-  ).length
+    (item) => item.status === "対応中",
+  ).length;
 
-  const waiting = estimates.filter(
-    (item) => item.status === '確認待ち',
-  ).length
+  const waiting = estimates.filter((item) => item.status === "確認待ち").length;
+
+  const normalizedSearchText = searchText.trim().toLowerCase();
+
+  const filteredEstimates = estimates.filter((item) => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(normalizedSearchText) ||
+      item.customer.toLowerCase().includes(normalizedSearchText);
+
+    const matchesStatus =
+      statusFilter === "すべて" || item.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <div className="app">
@@ -205,7 +242,8 @@ function App() {
             <div className="stat-card">
               <p>未着手</p>
               <div className="stat-value">
-                {notStarted}<span>件</span>
+                {notStarted}
+                <span>件</span>
               </div>
               <small>これから対応する案件</small>
             </div>
@@ -213,7 +251,8 @@ function App() {
             <div className="stat-card">
               <p>対応中</p>
               <div className="stat-value blue">
-                {inProgress}<span>件</span>
+                {inProgress}
+                <span>件</span>
               </div>
               <small>現在対応している案件</small>
             </div>
@@ -221,7 +260,8 @@ function App() {
             <div className="stat-card">
               <p>確認待ち</p>
               <div className="stat-value green">
-                {waiting}<span>件</span>
+                {waiting}
+                <span>件</span>
               </div>
               <small>確認が必要な案件</small>
             </div>
@@ -231,106 +271,131 @@ function App() {
             <div className="section-heading">
               <div>
                 <h2>見積案件一覧</h2>
-                <p>登録されている見積案件を表示しています。</p>
               </div>
-              <button 
+
+              <div className="search-box">
+                <label htmlFor="estimateSearch">案件名・取引先で検索</label>
+                <input
+                  id="estimateSearch"
+                  type="text"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="案件名または取引先を入力"
+                />
+              </div>
+
+              <div className="filter-box">
+                <label htmlFor="statusFilter">ステータスで絞り込み</label>
+                <select
+                  id="statusFilter"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                >
+                  <option value="すべて">すべて</option>
+                  <option value="未着手">未着手</option>
+                  <option value="対応中">対応中</option>
+                  <option value="確認待ち">確認待ち</option>
+                  <option value="提出済み">提出済み</option>
+                </select>
+              </div>
+
+              <button
                 className="add-button"
                 type="button"
                 onClick={() => {
-                  setEditingId(null)
-                  setProjectName('')
-                  setCustomerName('')
-                  setSalesPerson('')
-                  setDeadline('')
-                  setStatus('未着手')
-                  setIsFormOpen(true)
+                  setEditingId(null);
+                  setProjectName("");
+                  setCustomerName("");
+                  setSalesPerson("");
+                  setDeadline("");
+                  setStatus("未着手");
+                  setIsFormOpen(true);
                 }}
               >
                 ＋ 新規案件登録
               </button>
             </div>
-              {isFormOpen && (
-                <div className="form-card">
-                  <h3>{editingId !== null ? '案件編集' : '新規案件登録'}</h3>
+
+            {isFormOpen && (
+              <div className="form-card">
+                <div className="form-heading">
+                  <h3>{editingId !== null ? "案件編集" : "新規案件登録"}</h3>
                   <p>新しい見積案件の情報を入力してください。</p>
-
-                  <div>
-                    <label htmlFor="projectName">案件名</label>
-                    <input
-                      id="projectName"
-                      type="text"
-                      value={projectName}
-                      onChange={(e) => setProjectName(e.target.value)}
-                      placeholder="例：〇〇ビル空調設備工事"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="customerName">顧客名</label>
-                    <input
-                      id="customerName"
-                      type="text"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="例：株式会社〇〇"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="salesPerson">営業担当者</label>
-                    <input
-                      id="salesPerson"
-                      type="text"
-                      value={salesPerson}
-                      onChange={(e) => setSalesPerson(e.target.value)}
-                      placeholder="例：山田 太郎"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="deadline">見積提出期限</label>
-                    <input
-                      id="deadline"
-                      type="date"
-                      value={deadline}
-                      onChange={(e) => setDeadline(e.target.value)}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="status">ステータス</label>
-                    <select
-                      id="status"
-                      value={status}
-                      onChange={(e) => setStatus(e.target.value as Estimate['status'])}
-                    >
-                      <option value="未着手">未着手</option>
-                      <option value="対応中">対応中</option>
-                      <option value="確認待ち">確認待ち</option>
-                      <option value="提出済み">提出済み</option>
-                    </select>
-                  </div>
-
-                  <div className="form-actions">
-                    <button
-                      type="button"
-                      onClick={handleSaveProject}
-                    >
-                      {editingId !== null ? '更新する' : '登録する'}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsFormOpen(false)}
-                    >
-                      キャンセル
-                    </button>
-                  </div>
                 </div>
-              )}
 
-              <div className="table-wrapper">
-               <table>
+                <div>
+                  <label htmlFor="projectName">案件名</label>
+                  <input
+                    id="projectName"
+                    type="text"
+                    value={projectName}
+                    onChange={(e) => setProjectName(e.target.value)}
+                    placeholder="例：〇〇ビル空調設備工事"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="customerName">取引先</label>
+                  <input
+                    id="customerName"
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="例：株式会社〇〇"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="salesPerson">営業担当者</label>
+                  <input
+                    id="salesPerson"
+                    type="text"
+                    value={salesPerson}
+                    onChange={(e) => setSalesPerson(e.target.value)}
+                    placeholder="例：山田 太郎"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="deadline">提出期限</label>
+                  <input
+                    id="deadline"
+                    type="date"
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="status">ステータス</label>
+                  <select
+                    id="status"
+                    value={status}
+                    onChange={(e) =>
+                      setStatus(e.target.value as Estimate["status"])
+                    }
+                  >
+                    <option value="未着手">未着手</option>
+                    <option value="対応中">対応中</option>
+                    <option value="確認待ち">確認待ち</option>
+                    <option value="提出済み">提出済み</option>
+                  </select>
+                </div>
+
+                <div className="form-actions">
+                  <button type="button" onClick={handleSaveProject}>
+                    {editingId !== null ? "更新する" : "登録する"}
+                  </button>
+
+                  <button type="button" onClick={() => setIsFormOpen(false)}>
+                    キャンセル
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="table-wrapper">
+              <table>
                 <thead>
                   <tr>
                     <th>案件名</th>
@@ -343,42 +408,50 @@ function App() {
                 </thead>
 
                 <tbody>
-                  {estimates.map((item) => (
-                    <tr key={item.id}>
-                      <td className="project-name">{item.name}</td>
-                      <td>{item.customer}</td>
-                      <td>{item.person}</td>
-                      <td>{item.deadline}</td>
-                      <td>
-                        <span className={`status ${item.status}`}>
-                          {item.status}
-                        </span>
-                      </td>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => handleEditProject(item)}
-                        >
-                          編集
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteProject(item.id)}
-                        >
-                          削除
-                        </button>
+                  {filteredEstimates.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="empty-message">
+                        該当する案件がありません
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    filteredEstimates.map((item) => (
+                      <tr key={item.id}>
+                        <td className="project-name">{item.name}</td>
+                        <td>{item.customer}</td>
+                        <td>{item.person}</td>
+                        <td>{item.deadline}</td>
+                        <td>
+                          <span className={`status ${item.status}`}>
+                            {item.status}
+                          </span>
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            onClick={() => handleEditProject(item)}
+                          >
+                            編集
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteProject(item.id)}
+                          >
+                            削除
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
-               </table>
-              </div>
+              </table>
+            </div>
           </section>
         </section>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
