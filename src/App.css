@@ -385,6 +385,10 @@ td {
     width: 100%;
   }
 
+  .section-heading .add-button {
+    align-self: flex-start;
+  }
+
   .form-card {
     width: 100%;
     min-width: 0;
@@ -502,7 +506,7 @@ td:last-child button:first-child {
 }
 
 td:last-child button:first-child:hover {
-  background: "d9e6f8";
+  background: #d9e6f8;
 }
 
 /* 削除ボタン */
