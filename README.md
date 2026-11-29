@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Mitsumori Flow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+見積案件の情報と進捗状況を一元管理するための業務管理アプリケーションです。
 
-Currently, two official plugins are available:
+## アプリ概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+営業事務として見積業務に携わる中で、案件情報や対応状況を整理して管理することの重要性を感じ、自身の業務経験をもとに開発しました。
 
-## React Compiler
+案件の登録・編集・削除に加え、検索やステータスによる絞り込み機能を実装し、見積案件の進捗を把握しやすくすることを目指しています。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 主な機能
 
-## Expanding the Oxlint configuration
+- **案件登録**：案件名、取引先、営業担当者、提出期限、ステータスを登録
+- **案件編集・削除**：登録済み案件の内容変更や削除
+- **入力チェック**：必須項目が未入力の場合にメッセージを表示
+- **キーワード検索**：案件名・取引先名から案件を検索
+- **ステータス絞り込み**：未着手・対応中・確認待ち・提出済みで表示を切り替え
+- **進捗状況の集計**：ステータスごとの案件数を表示
+- **データ保存**：LocalStorageを利用し、ブラウザに案件情報を保存
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 使用技術
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- React
+- TypeScript
+- Vite
+- CSS
+- LocalStorage
+
+## 工夫した点
+
+### 1. 実務経験をもとにした機能設計
+
+実際の見積業務で扱う案件情報を参考に、案件名・取引先・担当者・提出期限・ステータスを管理できる構成にしました。
+
+### 2. 検索と絞り込みの実装
+
+案件名・取引先名によるキーワード検索と、ステータスによる絞り込みを組み合わせ、必要な案件を見つけやすくしました。
+
+### 3. 入力ミスを防ぐ仕組み
+
+必須項目の入力チェックを実装し、未入力の項目がある場合は登録できないようにしました。
+
+### 4. データの保持
+
+LocalStorageを利用することで、ブラウザを再読み込みしても登録した案件情報が保持されるようにしました。
+
+## 起動方法
+
+以下のコマンドでローカル環境にアプリケーションを起動できます。
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 今後の改善予定
+
+- データベースとの連携
+- ログイン機能の実装
+- CSV形式でのデータ出力
+- 提出期限が近い案件の通知機能
+- 画面表示や操作性のさらなる改善
